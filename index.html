@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PART 1 — MINGGU PAGI YANG KACAU | 3D Voxelverse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 3D Canvas Viewport -->
+  <div id="canvas-container">
+    <canvas id="viewport"></canvas>
+  </div>
+
+  <!-- Cinematic Letterbox Aspect Bars -->
+  <div class="cinema-bar top"></div>
+  <div class="cinema-bar bottom"></div>
+
+  <!-- Top Header Bar -->
+  <div id="header-bar">
+    <div class="title-badge-group">
+      <div class="movie-subtitle">3D Voxelverse Animation • Komedi Keluarga</div>
+      <div class="movie-title">PART 1 — MINGGU PAGI YANG KACAU</div>
+    </div>
+    <div id="shot-info">Adegan 1 — Kamar Tidur Kiro (1/18)</div>
+  </div>
+
+  <!-- Subtitle Display (Toggleable per prompt rule) -->
+  <div id="subtitle-box">
+    <div id="speaker-label">Mama</div>
+    <div id="dialogue-text">"Kirooo! Bangun! Sudah pagi!"</div>
+  </div>
+
+  <!-- Ending / Title Card -->
+  <div id="title-card">
+    <div id="title-text">BERSAMBUNG...</div>
+    <div class="title-subtext">Rumah Keluarga Kiro • Minggu Pagi Yang Kacau</div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div id="progress-container">
+    <div id="progress-fill"></div>
+  </div>
+
+  <!-- Bottom Player HUD Controls -->
+  <div id="player-hud">
+    <!-- Playback Control -->
+    <div class="hud-group">
+      <button id="btn-play" class="btn-icon" title="Putar">▶</button>
+      <button id="btn-pause" class="btn-icon" style="display: none;" title="Jeda">⏸</button>
+      <button id="btn-mute" class="btn-icon" title="Audio">
+        <span class="icon">🔊</span>
+      </button>
+      <button id="btn-subtitles" class="btn-icon" title="Teks Subtitle (CC)">CC</button>
+    </div>
+
+    <!-- Scene Quick Navigation -->
+    <div class="hud-group">
+      <button class="btn-text scene-btn active" data-scene="1">Adegan 1: Kiro Tidur</button>
+      <button class="btn-text scene-btn" data-scene="2">Adegan 2: Sarapan</button>
+      <button class="btn-text scene-btn" data-scene="3">Adegan 3: Kerja Bakti</button>
+    </div>
+
+    <!-- Export MP4 Button -->
+    <div class="hud-group">
+      <button id="btn-export" class="btn-export">
+        <span>🎬</span> Ekspor Video (MP4)
+      </button>
+    </div>
+  </div>
+
+  <!-- Big Start Screen Overlay (satisfies audio autoplay policy) -->
+  <div id="start-overlay">
+    <div class="hero-box">
+      <div class="hero-tag">Film Animasi 3D Sinematik</div>
+      <h1 class="hero-title">PART 1 — MINGGU PAGI YANG KACAU</h1>
+      <p class="hero-desc">
+        Gaya animasi 3D Voxelverse dengan karakter dan lingkungan voxel 3D sinematik, pencahayaan pagi 07.30, musik playful komedi keluarga, dan voiceover karakter lengkap.
+      </p>
+      <button id="btn-start-big" class="btn-big-play">
+        <span>▶</span> Putar Film Animasi
+      </button>
+    </div>
+  </div>
+
+  <!-- Export Video Modal -->
+  <div id="modal-export">
+    <div class="modal-content">
+      <div class="spinner"></div>
+      <div id="export-status">Merekam video MP4 secara otomatis...</div>
+      <button id="modal-close" class="btn-text" style="display: inline-block;">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Local Offline-Ready Libraries -->
+  <script src="libs/three.min.js"></script>
+  <script src="libs/tween.umd.js"></script>
+
+  <!-- Application Logic -->
+  <script src="js/voxel-models.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/recorder.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
